@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "https://raw.githubusercontent.com/mti0224/rangerbook/main/res/Rangers_data.json",
-  "generatedAtUtc": "2026-11-13T12:05:45Z",
+  "generatedAtUtc": "2026-11-30T08:46:50.889339+00:00",
   "candidateCounts": {
     "lightdark-with-nft": {
       "super8": 46,
@@ -12,16 +12,16 @@
       "star9": 25
     },
     "fire": {
-      "super8": 135,
-      "star9": 55
+      "super8": 136,
+      "star9": 56
     },
     "wood": {
-      "super8": 130,
-      "star9": 45
+      "super8": 131,
+      "star9": 46
     },
     "water": {
-      "super8": 121,
-      "star9": 43
+      "super8": 123,
+      "star9": 44
     }
   },
   "rankings": {
@@ -35,11 +35,11 @@
           "element": "暗",
           "attack": 90450,
           "skillName": "undefined（效果尚未翻譯）",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1500,
-              "seconds": 8
+              "percent": 1500.0,
+              "seconds": 8.0
             }
           ],
           "damage": 10854000
@@ -52,11 +52,11 @@
           "element": "光",
           "attack": 93780,
           "skillName": "灌入空氣",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1000,
-              "seconds": 10
+              "percent": 1000.0,
+              "seconds": 10.0
             }
           ],
           "damage": 9378000
@@ -69,7 +69,7 @@
           "element": "光",
           "attack": 117780,
           "skillName": "從地底突襲",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 4711200
         },
@@ -81,11 +81,11 @@
           "element": "光",
           "attack": 99780,
           "skillName": "猛毒",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 400,
-              "seconds": 10
+              "percent": 400.0,
+              "seconds": 10.0
             }
           ],
           "damage": 3991200
@@ -98,11 +98,11 @@
           "element": "光",
           "attack": 67330,
           "skillName": "高速突破",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 800,
-              "seconds": 6
+              "percent": 800.0,
+              "seconds": 6.0
             }
           ],
           "damage": 3231840
@@ -115,7 +115,7 @@
           "element": "光",
           "attack": 73110,
           "skillName": "旋風一閃",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 2924400
         }
@@ -129,11 +129,11 @@
           "element": "暗",
           "attack": 153450,
           "skillName": "undefined（效果尚未翻譯）",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1500,
-              "seconds": 8
+              "percent": 1500.0,
+              "seconds": 8.0
             }
           ],
           "damage": 18414000
@@ -146,11 +146,11 @@
           "element": "光",
           "attack": 177550,
           "skillName": "灌入空氣",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1000,
-              "seconds": 10
+              "percent": 1000.0,
+              "seconds": 10.0
             }
           ],
           "damage": 17755000
@@ -163,7 +163,7 @@
           "element": "光",
           "attack": 222660,
           "skillName": "從地底突襲",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 8906400
         },
@@ -175,11 +175,11 @@
           "element": "光",
           "attack": 188670,
           "skillName": "猛毒",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 400,
-              "seconds": 10
+              "percent": 400.0,
+              "seconds": 10.0
             }
           ],
           "damage": 7546800
@@ -192,11 +192,11 @@
           "element": "光",
           "attack": 114450,
           "skillName": "高速突破",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 800,
-              "seconds": 6
+              "percent": 800.0,
+              "seconds": 6.0
             }
           ],
           "damage": 5493600
@@ -209,7 +209,7 @@
           "element": "暗",
           "attack": 161330,
           "skillName": "神速槍擊",
-          "directPercent": 3300,
+          "directPercent": 3300.0,
           "dots": [],
           "damage": 5323890
         }
@@ -225,11 +225,11 @@
           "element": "暗",
           "attack": 90450,
           "skillName": "undefined（效果尚未翻譯）",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1500,
-              "seconds": 8
+              "percent": 1500.0,
+              "seconds": 8.0
             }
           ],
           "damage": 10854000
@@ -242,11 +242,11 @@
           "element": "光",
           "attack": 93780,
           "skillName": "灌入空氣",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1000,
-              "seconds": 10
+              "percent": 1000.0,
+              "seconds": 10.0
             }
           ],
           "damage": 9378000
@@ -259,7 +259,7 @@
           "element": "光",
           "attack": 117780,
           "skillName": "從地底突襲",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 4711200
         },
@@ -271,11 +271,11 @@
           "element": "光",
           "attack": 67330,
           "skillName": "高速突破",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 800,
-              "seconds": 6
+              "percent": 800.0,
+              "seconds": 6.0
             }
           ],
           "damage": 3231840
@@ -288,7 +288,7 @@
           "element": "光",
           "attack": 73110,
           "skillName": "旋風一閃",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 2924400
         },
@@ -300,7 +300,7 @@
           "element": "暗",
           "attack": 85330,
           "skillName": "神速槍擊",
-          "directPercent": 3300,
+          "directPercent": 3300.0,
           "dots": [],
           "damage": 2815890
         }
@@ -314,11 +314,11 @@
           "element": "暗",
           "attack": 153450,
           "skillName": "undefined（效果尚未翻譯）",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1500,
-              "seconds": 8
+              "percent": 1500.0,
+              "seconds": 8.0
             }
           ],
           "damage": 18414000
@@ -331,11 +331,11 @@
           "element": "光",
           "attack": 177550,
           "skillName": "灌入空氣",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1000,
-              "seconds": 10
+              "percent": 1000.0,
+              "seconds": 10.0
             }
           ],
           "damage": 17755000
@@ -348,7 +348,7 @@
           "element": "光",
           "attack": 222660,
           "skillName": "從地底突襲",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 8906400
         },
@@ -360,11 +360,11 @@
           "element": "光",
           "attack": 114450,
           "skillName": "高速突破",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 800,
-              "seconds": 6
+              "percent": 800.0,
+              "seconds": 6.0
             }
           ],
           "damage": 5493600
@@ -377,7 +377,7 @@
           "element": "暗",
           "attack": 161330,
           "skillName": "神速槍擊",
-          "directPercent": 3300,
+          "directPercent": 3300.0,
           "dots": [],
           "damage": 5323890
         },
@@ -389,7 +389,7 @@
           "element": "光",
           "attack": 131190,
           "skillName": "旋風一閃",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 5247600
         }
@@ -398,6 +398,18 @@
     "fire": {
       "super8": [
         {
+          "id": "u1653h-ba",
+          "name": "大爆殺神DYNAMIGHT 爆豪勝己",
+          "star": "超進化8星",
+          "starKey": "super8",
+          "element": "火",
+          "attack": 132440,
+          "skillName": "榴彈砲著彈群集",
+          "directPercent": 4200.0,
+          "dots": [],
+          "damage": 5562480
+        },
+        {
           "id": "u1570h-qs",
           "name": "人類之王 始皇帝",
           "star": "超進化8星",
@@ -405,7 +417,7 @@
           "element": "火",
           "attack": 106000,
           "skillName": "蚩尤矛式・泰山龍爪",
-          "directPercent": 4400,
+          "directPercent": 4400.0,
           "dots": [],
           "damage": 4664000
         },
@@ -417,7 +429,7 @@
           "element": "火",
           "attack": 99880,
           "skillName": "嫌五協力",
-          "directPercent": 4600,
+          "directPercent": 4600.0,
           "dots": [],
           "damage": 4594480
         },
@@ -429,7 +441,7 @@
           "element": "火",
           "attack": 94890,
           "skillName": "爆裂魔法",
-          "directPercent": 4500,
+          "directPercent": 4500.0,
           "dots": [],
           "damage": 4270050
         },
@@ -441,7 +453,7 @@
           "element": "火",
           "attack": 101340,
           "skillName": "叩",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 4053600
         },
@@ -453,29 +465,24 @@
           "element": "火",
           "attack": 95670,
           "skillName": "衝突警報",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 3826800
-        },
-        {
-          "id": "u1473h-ch",
-          "name": "可靠的開鎖師 奇爾查克",
-          "star": "超進化8星",
-          "starKey": "super8",
-          "element": "火",
-          "attack": 44900,
-          "skillName": "發動陷阱！",
-          "directPercent": 3600,
-          "dots": [
-            {
-              "percent": 700,
-              "seconds": 7
-            }
-          ],
-          "damage": 3816500
         }
       ],
       "star9": [
+        {
+          "id": "u1654e-ba",
+          "name": "爆破 爆豪勝己",
+          "star": "9星",
+          "starKey": "star9",
+          "element": "火",
+          "attack": 251330,
+          "skillName": "榴彈砲著彈群集",
+          "directPercent": 4200.0,
+          "dots": [],
+          "damage": 10555860
+        },
         {
           "id": "u1571e-qs",
           "name": "統治諸王之王 始皇帝",
@@ -484,7 +491,7 @@
           "element": "火",
           "attack": 201110,
           "skillName": "蚩尤矛式・泰山龍爪",
-          "directPercent": 4400,
+          "directPercent": 4400.0,
           "dots": [],
           "damage": 8848840
         },
@@ -496,7 +503,7 @@
           "element": "火",
           "attack": 189330,
           "skillName": "嫌五協力",
-          "directPercent": 4600,
+          "directPercent": 4600.0,
           "dots": [],
           "damage": 8709180
         },
@@ -508,7 +515,7 @@
           "element": "火",
           "attack": 179770,
           "skillName": "爆裂魔法",
-          "directPercent": 4500,
+          "directPercent": 4500.0,
           "dots": [],
           "damage": 8089650
         },
@@ -520,7 +527,7 @@
           "element": "火",
           "attack": 191440,
           "skillName": "叩",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 7657600
         },
@@ -532,26 +539,9 @@
           "element": "火",
           "attack": 181110,
           "skillName": "衝突警報",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 7244400
-        },
-        {
-          "id": "u1500e-sally",
-          "name": "香草聖代莎莉",
-          "star": "9星",
-          "starKey": "star9",
-          "element": "火",
-          "attack": 176110,
-          "skillName": "甜點跳躍！",
-          "directPercent": 0,
-          "dots": [
-            {
-              "percent": 400,
-              "seconds": 10
-            }
-          ],
-          "damage": 7044400
         }
       ]
     },
@@ -565,11 +555,11 @@
           "element": "木",
           "attack": 59930,
           "skillName": "血之引導曙光",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1000,
-              "seconds": 10
+              "percent": 1000.0,
+              "seconds": 10.0
             }
           ],
           "damage": 5993000
@@ -582,7 +572,7 @@
           "element": "木",
           "attack": 117770,
           "skillName": "強子砲",
-          "directPercent": 4700,
+          "directPercent": 4700.0,
           "dots": [],
           "damage": 5535190
         },
@@ -594,11 +584,11 @@
           "element": "木",
           "attack": 71550,
           "skillName": "歡慶飛彈",
-          "directPercent": 3000,
+          "directPercent": 3000.0,
           "dots": [
             {
-              "percent": 800,
-              "seconds": 5
+              "percent": 800.0,
+              "seconds": 5.0
             }
           ],
           "damage": 5008500
@@ -611,7 +601,7 @@
           "element": "木",
           "attack": 103000,
           "skillName": "大卸八塊",
-          "directPercent": 4400,
+          "directPercent": 4400.0,
           "dots": [],
           "damage": 4532000
         },
@@ -623,11 +613,11 @@
           "element": "木",
           "attack": 104450,
           "skillName": "激情的連擊",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 400,
-              "seconds": 10
+              "percent": 400.0,
+              "seconds": 10.0
             }
           ],
           "damage": 4178000
@@ -640,7 +630,7 @@
           "element": "木",
           "attack": 89780,
           "skillName": "拳頭突擊",
-          "directPercent": 4200,
+          "directPercent": 4200.0,
           "dots": [],
           "damage": 3770760
         }
@@ -654,11 +644,11 @@
           "element": "木",
           "attack": 107920,
           "skillName": "血之引導曙光",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 1000,
-              "seconds": 10
+              "percent": 1000.0,
+              "seconds": 10.0
             }
           ],
           "damage": 10792000
@@ -671,7 +661,7 @@
           "element": "木",
           "attack": 222660,
           "skillName": "強子砲",
-          "directPercent": 4700,
+          "directPercent": 4700.0,
           "dots": [],
           "damage": 10465020
         },
@@ -683,7 +673,7 @@
           "element": "木",
           "attack": 195670,
           "skillName": "大卸八塊",
-          "directPercent": 4400,
+          "directPercent": 4400.0,
           "dots": [],
           "damage": 8609480
         },
@@ -695,11 +685,11 @@
           "element": "木",
           "attack": 121890,
           "skillName": "歡慶飛彈",
-          "directPercent": 3000,
+          "directPercent": 3000.0,
           "dots": [
             {
-              "percent": 800,
-              "seconds": 5
+              "percent": 800.0,
+              "seconds": 5.0
             }
           ],
           "damage": 8532300
@@ -712,11 +702,11 @@
           "element": "木",
           "attack": 197000,
           "skillName": "激情的連擊",
-          "directPercent": 0,
+          "directPercent": 0.0,
           "dots": [
             {
-              "percent": 400,
-              "seconds": 10
+              "percent": 400.0,
+              "seconds": 10.0
             }
           ],
           "damage": 7880000
@@ -729,7 +719,7 @@
           "element": "木",
           "attack": 169340,
           "skillName": "拳頭突擊",
-          "directPercent": 4200,
+          "directPercent": 4200.0,
           "dots": [],
           "damage": 7112280
         }
@@ -745,11 +735,11 @@
           "element": "水",
           "attack": 79770,
           "skillName": "天御鳥命（Ame-no-Mitori）",
-          "directPercent": 3000,
+          "directPercent": 3000.0,
           "dots": [
             {
-              "percent": 600,
-              "seconds": 6
+              "percent": 600.0,
+              "seconds": 6.0
             }
           ],
           "damage": 5264820
@@ -762,7 +752,7 @@
           "element": "水",
           "attack": 102220,
           "skillName": "鬼火炎技・炎天下",
-          "directPercent": 4500,
+          "directPercent": 4500.0,
           "dots": [],
           "damage": 4599900
         },
@@ -774,7 +764,7 @@
           "element": "水",
           "attack": 107230,
           "skillName": "定春走囉阿魯！",
-          "directPercent": 4200,
+          "directPercent": 4200.0,
           "dots": [],
           "damage": 4503660
         },
@@ -786,7 +776,7 @@
           "element": "水",
           "attack": 112110,
           "skillName": "內藏式機槍",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 4484400
         },
@@ -798,7 +788,7 @@
           "element": "水",
           "attack": 102780,
           "skillName": "蠟燭火箭筒",
-          "directPercent": 3500,
+          "directPercent": 3500.0,
           "dots": [],
           "damage": 3597300
         },
@@ -810,7 +800,7 @@
           "element": "水",
           "attack": 91990,
           "skillName": "獨霸世界的力量",
-          "directPercent": 3800,
+          "directPercent": 3800.0,
           "dots": [],
           "damage": 3495620
         }
@@ -824,11 +814,11 @@
           "element": "水",
           "attack": 151110,
           "skillName": "天御鳥命（Ame-no-Mitori）",
-          "directPercent": 3000,
+          "directPercent": 3000.0,
           "dots": [
             {
-              "percent": 600,
-              "seconds": 6
+              "percent": 600.0,
+              "seconds": 6.0
             }
           ],
           "damage": 9973260
@@ -841,7 +831,7 @@
           "element": "水",
           "attack": 194000,
           "skillName": "鬼火炎技・炎天下",
-          "directPercent": 4500,
+          "directPercent": 4500.0,
           "dots": [],
           "damage": 8730000
         },
@@ -853,7 +843,7 @@
           "element": "水",
           "attack": 212220,
           "skillName": "內藏式機槍",
-          "directPercent": 4000,
+          "directPercent": 4000.0,
           "dots": [],
           "damage": 8488800
         },
@@ -865,7 +855,7 @@
           "element": "水",
           "attack": 192770,
           "skillName": "定春走囉阿魯！",
-          "directPercent": 4200,
+          "directPercent": 4200.0,
           "dots": [],
           "damage": 8096340
         },
@@ -877,7 +867,7 @@
           "element": "水",
           "attack": 194890,
           "skillName": "蠟燭火箭筒",
-          "directPercent": 3500,
+          "directPercent": 3500.0,
           "dots": [],
           "damage": 6821150
         },
@@ -889,7 +879,7 @@
           "element": "水",
           "attack": 173780,
           "skillName": "獨霸世界的力量",
-          "directPercent": 3800,
+          "directPercent": 3800.0,
           "dots": [],
           "damage": 6603640
         }
