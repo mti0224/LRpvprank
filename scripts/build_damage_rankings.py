@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build six-place damage posters from Rangerbook's current ranger statistics.
+"""Build all eligible skill damage candidates from Rangerbook's current statistics.
 
 Each skill is evaluated separately. A skill's damage is
   (physical ATK + magical ATK) * (single-hit % + sum(DoT % * seconds)) / 100.
@@ -15,8 +15,6 @@ import requests
 
 SOURCE = "https://raw.githubusercontent.com/mti0224/rangerbook/main/res/Rangers_data.json"
 OUTPUT = Path("data/skill-damage.json")
-STARS = ("super8", "star9")
-ELEMENTS = ("lightdark-with-nft", "lightdark-without-nft", "fire", "wood", "water")
 DAMAGE_EFFECTS = {"傷害 (單擊)", "傷害 (持續)"}
 COEFFICIENT = re.compile(r"^攻擊力\s*[*×xX]\s*(\d+(?:\.\d+)?)\s*%$")
 DURATION = re.compile(r"^(\d+(?:\.\d+)?)\s*秒$")
@@ -89,6 +87,7 @@ def read_ranger(row):
         "star": star,
         "starKey": star_key,
         "element": element,
+        "type": str(row.get("類型") or "").strip(),
         "attack": int(attack) if attack.is_integer() else attack,
         **winner,
     }
@@ -96,85 +95,14 @@ def read_ranger(row):
 
 def build_payload(rangers, generated_at=None):
     rows = [row for record in rangers if (row := read_ranger(record))]
-    rankings = {}
-    candidate_counts = {}
-    for element in ELEMENTS:
-        rankings[element] = {}
-        candidate_counts[element] = {}
-        for star_key in STARS:
-            def included(row):
-                if row["starKey"] != star_key:
-                    return False
-                if element.startswith("lightdark"):
-                    if row["element"] not in ("光", "暗"):
-                        return False
-                    return element == "lightdark-with-nft" or "[T]" not in row["name"]
-                return row["element"] == {
-                    "fire": "火", "wood": "木", "water": "水"
-                }[element]
-
-            selected = [row for row in rows if included(row)]
-            selected.sort(key=lambda item: (
-                -item["damage"], item["name"], item["id"]
-            ))
-            candidate_counts[element][star_key] = len(selected)
-            rankings[element][star_key] = selected[:6]
-
+    rows.sort(key=lambda item: (-item["damage"], item["name"], item["id"]))
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "source": SOURCE,
         "generatedAtUtc": generated_at or datetime.now(timezone.utc).isoformat(),
-        "candidateCounts": candidate_counts,
-        "rankings": rankings,
+        "rows": rows,
     }
 
-
-
-PORTRAIT_META = Path("data/ranger-metadata.json")
-PROJECTILES = "https://raw.githubusercontent.com/mti0224/rangerbook/main/res/v2/projectiles.json"
-
-
-def fill_missing_portrait_geometry(rangers, payload):
-    """Only fetch the large projectiles index when a ranked Ranger has no native crop."""
-    if not PORTRAIT_META.exists():
-        raise FileNotFoundError("Missing native portrait metadata: data/ranger-metadata.json")
-    meta = json.loads(PORTRAIT_META.read_text(encoding="utf-8"))
-    units = meta.get("units", {})
-    top_ids = {
-        entry["id"]
-        for groups in payload["rankings"].values()
-        for ranking in groups.values()
-        for entry in ranking
-    }
-    missing = top_ids.difference(units)
-    if not missing:
-        return
-    print("Fetching native portrait geometry for", len(missing), "new ranked Rangers")
-    response = requests.get(PROJECTILES, timeout=90, headers={
-        "User-Agent": "LRpvprank-skill-damage/1.0"
-    })
-    response.raise_for_status()
-    projectiles = response.json().get("units", {})
-    by_id = {str(row.get("ranger_id")): row for row in rangers if isinstance(row, dict)}
-    for id in sorted(missing):
-        visual = projectiles.get(id, {}).get("visual", {})
-        face = visual.get("faceCenter")
-        scale = visual.get("scale")
-        if (not isinstance(face, dict)
-                or not isinstance(face.get("x"), (int, float))
-                or not isinstance(face.get("y"), (int, float))
-                or not isinstance(scale, (int, float)) or scale <= 0):
-            raise ValueError("Missing actual native portrait geometry for " + id)
-        row = by_id[id]
-        units[id] = {
-            "name": row.get("Ranger名稱"),
-            "star": row.get("Ranger星數"),
-            "faceCenter": face,
-            "sizeRatio": scale,
-        }
-    meta["units"] = units
-    PORTRAIT_META.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n",
-                             encoding="utf-8")
 
 def main():
     response = requests.get(SOURCE, timeout=90, headers={
@@ -185,21 +113,20 @@ def main():
     if not isinstance(rows, list) or len(rows) < 50:
         raise ValueError("Rangerbook Rangers_data.json is not a valid ranger list")
     payload = build_payload(rows)
-    fill_missing_portrait_geometry(rows, payload)
-    if any(len(payload["rankings"][element][star]) != 6 for element in ELEMENTS for star in STARS):
-        raise ValueError("One or more damage poster groups have no calculable data")
+    if not payload["rows"]:
+        raise ValueError("No calculable skill damage candidates")
     if OUTPUT.exists():
         try:
             previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
-            if (previous.get("rankings") == payload["rankings"]
-                    and previous.get("candidateCounts") == payload["candidateCounts"]):
+            if (previous.get("schemaVersion") == payload["schemaVersion"]
+                    and previous.get("rows") == payload["rows"]):
                 print("No skill damage ranking changes")
                 return
         except (OSError, json.JSONDecodeError, AttributeError):
             pass
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Updated", OUTPUT, "- 10 groups of six Rangers")
+    print("Updated", OUTPUT, "-", len(payload["rows"]), "eligible Rangers")
 
 
 if __name__ == "__main__":

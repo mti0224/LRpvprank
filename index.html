@@ -21,7 +21,7 @@
   <nav class="view-tabs" aria-label="網站分頁">
     <button type="button" id="usageTab" class="view-tab is-active" aria-controls="usageView" aria-selected="true" role="tab">使用率統計</button>
     <button type="button" id="posterTab" class="view-tab" aria-controls="posterView" aria-selected="false" role="tab">全段位前 20 名排名圖</button>
-    <button type="button" id="damageTab" class="view-tab" aria-controls="damageView" aria-selected="false" role="tab">技能傷害排名圖</button>
+    <button type="button" id="damageTab" class="view-tab" aria-controls="damageView" aria-selected="false" role="tab">技能輸出排名</button>
   </nav>
 
   <main class="page">
@@ -139,34 +139,40 @@
 
     <section id="damageView" class="view-panel" role="tabpanel" hidden>
       <div class="panel">
-        <h2>技能傷害排名圖片下載</h2>
-        <p class="hint">依 Rangerbook 的目前角色數值，自動計算各屬性與星級輸出前六名。總攻擊力＝物理攻擊力＋魔法攻擊力；技能輸出＝總攻擊力 ×（單擊傷害% ＋ 持續傷害% × 秒數）÷ 100。若角色有兩個攻擊技能，取技能輸出較高的一個。</p>
+        <h2>技能輸出排名</h2>
+        <p class="hint">依 Rangerbook 角色數值，顯示符合條件的前 10 名。總攻擊力＝物理攻擊力＋魔法攻擊力；技能輸出＝總攻擊力 ×（單擊傷害% ＋ Σ（持續傷害% × 秒數））÷ 100。每隻角色取輸出較高的一個技能。</p>
         <div class="damage-controls">
-          <label>屬性（光暗可排除 NFT）
-            <select id="damageElementSelect" aria-label="選擇技能傷害排行屬性">
-              <option value="lightdark-with-nft">光＋暗（包含 NFT）</option>
-              <option value="lightdark-without-nft">光＋暗（不包含 NFT）</option>
-              <option value="fire">火</option>
-              <option value="wood">木</option>
-              <option value="water">水</option>
-            </select>
-          </label>
-          <label>星級
-            <select id="damageStarSelect" aria-label="選擇技能傷害排行星級">
+          <fieldset>
+            <legend>屬性（可複選）</legend>
+            <label><input type="checkbox" name="damageElement" value="光" checked> 光</label>
+            <label><input type="checkbox" name="damageElement" value="暗" checked> 暗</label>
+            <label><input type="checkbox" name="damageElement" value="火" checked> 火</label>
+            <label><input type="checkbox" name="damageElement" value="木" checked> 木</label>
+            <label><input type="checkbox" name="damageElement" value="水" checked> 水</label>
+          </fieldset>
+          <fieldset>
+            <legend>類型（可複選）</legend>
+            <label><input type="checkbox" name="damageType" value="力量型" checked> 力量型</label>
+            <label><input type="checkbox" name="damageType" value="敏捷型" checked> 敏捷型</label>
+            <label><input type="checkbox" name="damageType" value="智慧型" checked> 智慧型</label>
+          </fieldset>
+          <label class="damage-star">星級
+            <select id="damageStarSelect" aria-label="選擇技能輸出排行星級">
+              <option value="all">超進化8星＋九星</option>
               <option value="super8">超進化8星</option>
               <option value="star9">九星</option>
             </select>
           </label>
-          <button type="button" id="damageGenerateBtn">生成排名圖</button>
-          <button type="button" id="damageDownloadBtn" disabled>下載 PNG（1920 × 1080）</button>
+          <label class="damage-nft"><input type="checkbox" id="damageIncludeNft" checked> 包含 NFT</label>
         </div>
-        <p id="damageStatus" class="damage-status" role="status">選擇屬性與星級，準備產生排行榜。</p>
+        <p class="hint">同組條件為 OR，屬性、類型、星級及 NFT 條件之間為 AND。</p>
+        <p id="damageStatus" class="damage-status" role="status">準備載入技能輸出排行榜…</p>
+        <button type="button" id="damageReloadBtn">重新讀取資料</button>
       </div>
-      <div class="panel poster-preview-panel">
-        <h2>技能傷害排名圖預覽</h2>
-        <div class="damage-preview-scroll"><canvas id="damageCanvas" width="1920" height="1080" aria-label="技能傷害前六名圖片"></canvas></div>
+      <div class="panel">
+        <h2>技能輸出前 10 名</h2>
         <ol id="damageList" class="damage-rows" aria-label="技能輸出排名文字列表"></ol>
-        <p id="damageSource" class="damage-source">資料來源：Rangerbook Rangers_data.json。排名中的 NFT 角色以名稱包含 [T] 判斷；圖片使用與使用率排名圖相同的頭像臉部錨點與縮放比例。</p>
+        <p id="damageSource" class="damage-source">資料來源：Rangerbook Rangers_data.json。</p>
       </div>
     </section>
   </main>

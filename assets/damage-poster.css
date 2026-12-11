@@ -1,18 +1,16 @@
-/* Isolated skill damage ranking download view; existing usage poster is unchanged. */
+/* Skill damage list only; existing usage poster is unchanged. */
 #damageView{min-width:0}
-.damage-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
-.damage-controls label{min-width:225px;flex:1 1 260px}
-.damage-controls select{width:100%}
-.damage-controls button{min-height:48px}
-.damage-status{margin:14px 0 0;color:#b3d1ff;line-height:1.6}
+.damage-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.damage-controls fieldset{min-width:0;flex:1 1 220px;border:1px solid #42516a;border-radius:8px;padding:10px 12px}
+.damage-controls fieldset label,.damage-nft{display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;white-space:nowrap}
+.damage-controls input[type=checkbox]{width:1rem;height:1rem;min-height:0;margin:0;accent-color:#83b3ff}
+.damage-star{flex:1 1 170px;min-width:0}
+.damage-star select{width:100%}
+.damage-status{margin:14px 0;color:#b3d1ff;line-height:1.6}
 .damage-status.is-error{color:#ffb5b5}
-.damage-preview-scroll{width:100%;max-width:100%;overflow-x:auto;background:#0d1421;border-radius:13px}
-#damageCanvas{display:block;width:100%;min-width:600px;aspect-ratio:16 / 9;height:auto;background:#1a2637}
-.damage-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 32px;padding-left:25px;margin:18px 0 8px}
-.damage-rows li{overflow-wrap:anywhere;line-height:1.7}
+.damage-rows{padding-left:2.3rem;margin:12px 0}
+.damage-rows li{padding:12px 5px;border-bottom:1px solid #42516a;line-height:1.6;overflow-wrap:anywhere}
+.damage-detail,.damage-value{display:block}
+.damage-detail{font-size:.9rem;color:#b7c3d8}
+.damage-value{font-variant-numeric:tabular-nums}
 .damage-source{font-size:.92rem;color:#b7c3d8;line-height:1.6}
-@media(max-width:820px){
-  .damage-controls{align-items:stretch}
-  .damage-controls label,.damage-controls button{min-width:0;width:100%;flex-basis:100%}
-  .damage-rows{grid-template-columns:1fr}
-}
