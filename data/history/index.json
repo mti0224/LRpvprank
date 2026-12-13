@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "dates": [
     {
+      "date": "2026-12-13",
+      "file": "2026-12-13.json",
+      "generatedAtTaipei": "2026-12-13 08:28:13",
+      "loadedPlayers": 199,
+      "league": "LEGEND"
+    },
+    {
       "date": "2026-12-12",
       "file": "2026-12-12.json",
       "generatedAtTaipei": "2026-12-12 16:28:17",
