@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "https://raw.githubusercontent.com/mti0224/rangerbook/main/res/Rangers_data.json",
-  "generatedAtUtc": "2026-12-17T06:18:13.441840+00:00",
+  "generatedAtUtc": "2026-12-28T21:03:29.379452+00:00",
   "rows": [
     {
       "id": "u1616e-brown",
@@ -38,6 +38,24 @@
         }
       ],
       "damage": 17755000
+    },
+    {
+      "id": "u1665e-beans",
+      "name": "新年糰子豆豆",
+      "star": "9星",
+      "starKey": "star9",
+      "element": "水",
+      "type": "智慧型",
+      "attack": 175220,
+      "skillName": "巨大甜味糰子",
+      "directPercent": 3700.0,
+      "dots": [
+        {
+          "percent": 500.0,
+          "seconds": 10.0
+        }
+      ],
+      "damage": 15244140
     },
     {
       "id": "u1615h-brown",
@@ -271,6 +289,24 @@
       "directPercent": 4500.0,
       "dots": [],
       "damage": 8089650
+    },
+    {
+      "id": "u1664h-beans",
+      "name": "甜甜糰子豆豆",
+      "star": "超進化8星",
+      "starKey": "super8",
+      "element": "水",
+      "type": "智慧型",
+      "attack": 92670,
+      "skillName": "巨大甜味糰子",
+      "directPercent": 3700.0,
+      "dots": [
+        {
+          "percent": 500.0,
+          "seconds": 10.0
+        }
+      ],
+      "damage": 8062290
     },
     {
       "id": "u1609e-kr",
@@ -1965,6 +2001,19 @@
       "damage": 2815890
     },
     {
+      "id": "u1663e-brown",
+      "name": "新年鯉魚熊大",
+      "star": "9星",
+      "starKey": "star9",
+      "element": "水",
+      "type": "敏捷型",
+      "attack": 80370,
+      "skillName": "鯉魚光束",
+      "directPercent": 3500.0,
+      "dots": [],
+      "damage": 2812950
+    },
+    {
       "id": "u1661e-ur2",
       "name": "無重力 御茶子(聖誕老人)",
       "star": "9星",
@@ -3573,6 +3622,19 @@
       "damage": 1804820
     },
     {
+      "id": "u1667e-sally",
+      "name": "閃亮毛線羊莎莉",
+      "star": "9星",
+      "starKey": "star9",
+      "element": "光",
+      "type": "敏捷型",
+      "attack": 81560,
+      "skillName": "毛線球",
+      "directPercent": 2200.0,
+      "dots": [],
+      "damage": 1794320
+    },
+    {
       "id": "u1063h-brown",
       "name": "華麗小丑熊大",
       "star": "超進化8星",
@@ -3947,6 +4009,19 @@
       "directPercent": 2800.0,
       "dots": [],
       "damage": 1582000
+    },
+    {
+      "id": "u1662h-brown",
+      "name": "豐收鯉魚熊大",
+      "star": "超進化8星",
+      "starKey": "super8",
+      "element": "水",
+      "type": "敏捷型",
+      "attack": 44870,
+      "skillName": "鯉魚光束",
+      "directPercent": 3500.0,
+      "dots": [],
+      "damage": 1570450
     },
     {
       "id": "u1495e-as",
@@ -5538,6 +5613,19 @@
       "directPercent": 2000.0,
       "dots": [],
       "damage": 1004000
+    },
+    {
+      "id": "u1666h-sally",
+      "name": "紅毛線羊莎莉",
+      "star": "超進化8星",
+      "starKey": "super8",
+      "element": "光",
+      "type": "敏捷型",
+      "attack": 45600,
+      "skillName": "毛線球",
+      "directPercent": 2200.0,
+      "dots": [],
+      "damage": 1003200
     },
     {
       "id": "u1160h-merry",
