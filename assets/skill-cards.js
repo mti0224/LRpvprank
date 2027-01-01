@@ -71,7 +71,7 @@
     const ranges = [...new Set(skill.ranges.filter(v => v != null).map(clean))];
     const lines = [];
     c.font = "20px LRHeavy";
-    for (const effect of effects(skill, ranges.length > 1)) {
+    for (const effect of effects(skill, ranges.length > 1).flatMap(line => line.split(/\s*(?=※)/))) {
       let line = "";
       for (const ch of effect) {
         if (c.measureText(line + ch).width > 452) {
@@ -140,8 +140,18 @@
         button.onclick = () => {
           const link = document.createElement("a");
           link.download = [r.label,id,title].join("_") + ".png";
-          link.href = canvas.toDataURL("image/png");
-          link.click();
+          canvas.toBlob(blob => {
+            if (!blob) {
+              status.textContent = "PNG 產生失敗，請重新選擇角色。";
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            link.href = url;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+          }, "image/png");
         };
         item.append(canvas,button);
         cards.append(item);
