@@ -6,8 +6,6 @@ on:
     branches:
       - main
     paths:
-      - "scripts/update_data.py"
-      - "scripts/rangerbook_access.py"
       - "scripts/build_damage_rankings.py"
       - ".github/workflows/update-data.yml"
   schedule:
@@ -15,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  id-token: write
 
 concurrency:
   group: lrpvprank-rangerbook-sync
@@ -37,14 +34,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Sync rangerbook PvP usage
-        run: python scripts/update_data.py
-
       - name: Refresh elemental skill damage rankings
         run: python scripts/build_damage_rankings.py
 
       - name: Commit data when rangerbook changed
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Sync PvP rank data from rangerbook"
-          file_pattern: data/latest.json data/history/*.json data/skill-damage.json data/ranger-metadata.json
+          commit_message: "Update skill damage rankings from rangerbook"
+          file_pattern: data/skill-damage.json

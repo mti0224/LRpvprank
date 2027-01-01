@@ -1,4 +1,3 @@
-const DATA_URL = "./data/latest.json";
 const WORKFLOW_DISPATCH_URL = "https://api.github.com/repos/mti0224/LRpvprank/actions/workflows/update-data.yml/dispatches";
 
 const roleMention = "<@&1245930262991339591>";
@@ -95,21 +94,6 @@ ${layout(snapshots.all, 30)}
 `;
 }
 
-async function loadLatestData() {
-  const response = await fetch(`${DATA_URL}?t=${Date.now()}`, {
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    if (response.status === 404) {
-      throw new Error("找不到 data/latest.json。請先到 GitHub Actions 手動執行 Update PvP rank data workflow 產生資料。");
-    }
-    throw new Error(`讀取 data/latest.json 失敗：HTTP ${response.status}`);
-  }
-
-  return response.json();
-}
-
 async function runRankUsage() {
   const date = normalizeDateTitle(els.dateInput.value || todayTitle());
   els.dateInput.value = date;
@@ -126,8 +110,8 @@ async function runRankUsage() {
   els.discordOutput.value = "";
 
   try {
-    setStatus("讀取已產生的統計資料...", 30);
-    const data = await loadLatestData();
+    setStatus("讀取 Rangerbook 統計資料...", 30);
+    const data = await window.LRUsage.load();
     const snapshots = data.snapshots || {};
 
     els.top10Output.textContent = layout(snapshots.top10, 20);
@@ -183,7 +167,7 @@ async function triggerWorkflow() {
     });
 
     if (response.status === 204) {
-      setWorkflowStatus("已成功觸發 GitHub Action。請等待約 1～3 分鐘後按『重新讀取資料』。");
+      setWorkflowStatus("已成功觸發 GitHub Action。請等待約 1～3 分鐘後到技能輸出排名按『重新讀取資料』。");
       return;
     }
 
@@ -223,7 +207,8 @@ function downloadJson() {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const filename = `${league}_rank_units_${stamp}.json`;
 
-  const blob = new Blob([JSON.stringify(latestResult, null, 2)], {
+  const {units, ...result} = latestResult;
+  const blob = new Blob([JSON.stringify(result, null, 2)], {
     type: "application/json;charset=utf-8",
   });
 
