@@ -4,6 +4,7 @@
   const tab = $("skillTab"), view = $("skillView"), cards = $("skillCards");
   const search = $("skillSearch"), select = $("skillRanger"), status = $("skillStatus");
   const base = "https://rangerbook.warmycat.com/res/v2/fast/";
+  const publicFetch = window.LRPublicFetch;
   let rows = [], revision = 0, loading = false;
 
   async function data(path) {
@@ -20,13 +21,22 @@
     cards.replaceChildren();
     status.textContent = "正在讀取角色清單…";
     try {
-      const {rangers, terms} = await data("ranger-list");
+      const response = await publicFetch("https://rangerbook.warmycat.com/res/v2/names/ranger-zh_TW.json", {cache:"no-cache"});
+      if (!response.ok) throw Error("角色名稱讀取失敗 " + response.status);
+      const names = await response.json();
+      const entries = Object.entries(names);
+      if (!entries.length) throw Error("角色清單為空");
+      rows = entries.map(([id,label]) => ({id,label})).reverse();
+      filter();
+      const {rangers, terms} = await data("ranger-list").catch(() => ({rangers:[]}));
+      if (!rangers.length) return;
+      const selected = select.value;
       rows = rangers.map(r => {
         const prefix = {HYPER:"超進化", ULTRA:"終極進化"}[r.evolution] || "";
-        return {id:r.rangerCode, label:(terms.get(r.nameKey) || r.rangerCode) +
+        return {id:r.rangerCode, label:(names[r.rangerCode] || terms.get(r.nameKey) || r.rangerCode) +
           " · " + prefix + r.starGrade + "星"};
       }).reverse();
-      filter();
+      if (!selected) filter();
     } catch (error) {
       status.textContent = error.message + "，請重新載入。";
     } finally { loading = $("skillReload").disabled = false; }
@@ -168,7 +178,7 @@
     }
   }
 
-  search.oninput = () => { if (!loading) filter(); };
+  search.oninput = () => { if (rows.length) filter(); };
   select.onchange = show;
   $("skillReload").onclick = load;
   for (const button of document.querySelectorAll(".view-tab")) {
