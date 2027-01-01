@@ -24,6 +24,13 @@ LINE Rangers 傳奇段位 PvP 角色使用率統計頁面。
 
 `Settings` → `Pages` → `Deploy from a branch` → 選擇 `main / root`
 
+## 資料存取權限
+
+Rangerbook 的使用率與歷史資料需要授權才能讀取：
+
+- GitHub Actions 由 `scripts/rangerbook_access.py` 以 GitHub 身分驗證取得短效通行證，不需要設定 API Key 或 Secret，但 workflow 必須保留 `id-token: write`。
+- 網頁的歷史資料由 `https://rangerbook.warmycat.com/assets/js/pvp-data-access.js` 取得通行證並解密；只有 `https://mti0224.github.io` 可以使用。
+
 ## 更新資料
 
 可從頁面觸發 `Update PvP rank data` workflow，或直接到 GitHub Actions 手動執行。

@@ -5,6 +5,8 @@ from pathlib import Path
 
 import requests
 
+from rangerbook_access import access_headers
+
 RANGERBOOK_USAGE_URL = "https://pvp-data.warmycat.com/usage.json"
 RANGERBOOK_INDEX_URL = (
     "https://raw.githubusercontent.com/mti0224/rangerbook/main/res/Ranger_index.json"
@@ -34,8 +36,8 @@ session = requests.Session()
 session.headers.update({"User-Agent": "LRpvprank/2.2"})
 
 
-def fetch_json(url):
-    response = session.get(url, timeout=30)
+def fetch_json(url, headers=None):
+    response = session.get(url, headers=headers, timeout=30)
     response.raise_for_status()
     return response.json()
 
@@ -187,7 +189,7 @@ def existing_has_untranslated(existing):
 
 def main():
     print("Loading rangerbook PvP usage data...")
-    usage_data = fetch_json(RANGERBOOK_USAGE_URL)
+    usage_data = fetch_json(RANGERBOOK_USAGE_URL, access_headers())
 
     metadata = usage_data.get("metadata") or {}
     source_generated_at = str(metadata.get("generatedAtUtc") or "").strip() or None
