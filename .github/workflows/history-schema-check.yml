@@ -6,18 +6,24 @@ on:
     paths: [".github/workflows/history-schema-check.yml"]
 permissions:
   contents: read
+  id-token: write
 jobs:
   inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: pip install -r requirements.txt
       - name: Inspect public index and one monthly JSON schema
         run: |
-          python3 - <<'PY'
+          PYTHONPATH=scripts python3 - <<'PY'
+          from rangerbook_access import access_headers
           import json, urllib.request, datetime
           base="https://pvp-data.warmycat.com/history/"
+          access=access_headers()
           def fetch(path):
-              req=urllib.request.Request(base+path,headers={"User-Agent":"LRpvprank-schema-audit/1.0"})
+              req=urllib.request.Request(base+path,headers={"User-Agent":"LRpvprank-schema-audit/1.0",**access})
               with urllib.request.urlopen(req,timeout=25) as resp:
                   return json.load(resp)
           idx=fetch("index.json")
