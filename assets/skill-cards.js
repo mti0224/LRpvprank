@@ -88,16 +88,25 @@
     canvas.style.cssText = "display:block;width:100%;height:auto;margin-bottom:12px";
     canvas.setAttribute("aria-label", title + " " + lines.join(" "));
     c.scale(2, 2);
-    function box(x,y,w,height,r,color) {
-      c.fillStyle = color;
-      c.beginPath();
-      c.roundRect(x,y,w,height,r);
-      c.fill();
+    // Separate the fills so the two 70% opaque grays never stack.
+    function panels() {
+      c.roundRect(24,76,468,77,7);
+      c.roundRect(24,196,468,h-209,7);
     }
-    box(0,0,514,h,23,"#fff");
-    box(4,4,506,h-8,19,"#808080");
-    box(24,76,468,77,7,"#4e4e4e");
-    box(24,196,468,h-209,7,"#4e4e4e");
+    c.beginPath();
+    c.roundRect(0,0,514,h,23);
+    c.roundRect(4,4,506,h-8,19);
+    c.fillStyle = "#fff";
+    c.fill("evenodd");
+    c.beginPath();
+    c.roundRect(4,4,506,h-8,19);
+    panels();
+    c.fillStyle = "rgba(128,128,128,0.70)";
+    c.fill("evenodd");
+    c.beginPath();
+    panels();
+    c.fillStyle = "rgba(78,78,78,0.70)";
+    c.fill();
     c.shadowColor = "#0008";
     c.shadowOffsetY = 3;
     c.shadowOffsetX = 2;
