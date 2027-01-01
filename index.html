@@ -67,7 +67,7 @@
     <section class="panel action-panel">
       <h2>更新資料</h2>
       <p class="hint">
-        這個按鈕會觸發 GitHub Actions 的 <code>Update PvP rank data</code> workflow，讓 GitHub 重新抓取 API 並產生 <code>data/latest.json</code>。
+        角色使用率在開啟網頁時直接從 Rangerbook 讀取，不需要觸發更新。這個按鈕只會觸發 GitHub Actions 的 <code>Update PvP rank data</code> workflow，更新技能輸出排名。
         GitHub token 只會留在你的瀏覽器中，不會寫入 repository。
       </p>
 
@@ -181,9 +181,10 @@
     <p>Data source: rangerbook PvP data API</p>
   </footer>
 
-  <script src="./assets/app.js"></script>
   <script src="https://rangerbook.warmycat.com/assets/js/pvp-data-access.js"></script>
-  <script src="./assets/poster.js"></script>
+  <script src="./assets/usage-data.js?v=20270101"></script>
+  <script src="./assets/app.js?v=20270101"></script>
+  <script src="./assets/poster.js?v=20270101"></script>
   <script src="./assets/damage-poster.js"></script>
 </body>
 </html>

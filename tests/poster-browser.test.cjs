@@ -8,6 +8,9 @@ const assert = require("node:assert/strict");
   });
   const page = await browser.newPage({viewport:{width:1280,height:900}});
   const logs=[];
+  // The data is open to the published website only, so the local copy uses the pass of this workflow.
+  if (process.env.RB_PASS) await page.route(/^https:\/\/pvp-data\.warmycat\.com\/(usage\.json|history\/)/, route =>
+    route.continue({headers:{...route.request().headers(),"x-rb-pass":process.env.RB_PASS}}));
   page.on("pageerror", error=>logs.push("PAGE: "+error.message));
   try {
     await page.goto("http://127.0.0.1:8765/#ranking-image",{waitUntil:"domcontentloaded",timeout:30000});
@@ -18,7 +21,8 @@ const assert = require("node:assert/strict");
     assert(options.includes("2026/07/25"),"July dates must be available");
     assert(options.includes("2026/10/24"),"October history must be available");
 
-    for(const date of ["2026-10-24","2026-07-25"]){
+    const newest=(await page.locator("#posterDateSelect option").first().getAttribute("value"));
+    for(const date of [newest,"2026-10-24","2026-07-25"]){
       await page.locator("#posterDateSelect").selectOption(date);
       await page.locator("#posterGenerateBtn").click();
       await page.waitForFunction(() => {
@@ -33,6 +37,7 @@ const assert = require("node:assert/strict");
       await page.locator("#posterCanvas").screenshot({path:"artifacts/poster-"+date+".png"});
       assert.deepEqual(canvas,{w:1920,h:1080,alpha:255});
     }
+    assert((await page.locator("#allOutput").textContent()).split("\n").length===30,"Usage statistics must list 30 Rangers");
     assert(!logs.length, "JavaScript errors: "+logs.join("; "));
     await page.screenshot({path:"artifacts/poster-browser.png",fullPage:true});
     console.log("Browser smoke test passed.");

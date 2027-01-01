@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "assets/poster.js"
+      - "assets/usage-data.js"
+      - "assets/app.js"
       - "assets/damage-poster.js"
       - "assets/damage-poster.css"
       - "index.html"
@@ -15,6 +17,7 @@ on:
       - ".github/workflows/poster-browser-check.yml"
 permissions:
   contents: read
+  id-token: write
 jobs:
   browser:
     runs-on: ubuntu-latest
@@ -28,6 +31,18 @@ jobs:
         id: chrome
       - name: Install headless browser controller
         run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - name: Get Rangerbook data access
+        run: |
+          pip install -r requirements.txt
+          PYTHONPATH=scripts python3 - <<'PY'
+          import os
+          from rangerbook_access import access_headers
+          value = access_headers().get("X-RB-Pass", "")
+          if value:
+              print("::add-mask::" + value)
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                  env.write("RB_PASS=" + value + "\n")
+          PY
       - name: Launch local static server
         run: |
           mkdir -p artifacts

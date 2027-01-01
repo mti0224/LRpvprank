@@ -4,12 +4,13 @@ on:
     branches: [main]
     paths:
       - "assets/poster.js"
+      - "assets/usage-data.js"
+      - "assets/app.js"
       - "assets/damage-poster.js"
       - "assets/damage-poster.css"
       - "assets/poster.css"
       - "index.html"
       - "data/ranger-metadata.json"
-      - "data/history/**"
       - "data/skill-damage.json"
       - "scripts/build_damage_rankings.py"
       - "tests/damage-poster.test.cjs"
@@ -30,12 +31,12 @@ jobs:
         with:
           node-version: "22"
       - name: Check JavaScript syntax
-        run: node --check assets/poster.js
+        run: node --check assets/poster.js && node --check assets/usage-data.js && node --check assets/app.js
       - name: Check skill damage JavaScript syntax
         run: node --check assets/damage-poster.js
       - name: Verify elemental ranks, NFT exclusion and damage formulas
         run: node tests/damage-poster.test.cjs
       - name: Validate poster data, images, date index, font scope and layout
         run: node tests/poster-static.test.cjs
-      - name: Compile PvP archival updater
-        run: python3 -m py_compile scripts/update_data.py scripts/build_damage_rankings.py
+      - name: Compile updater
+        run: python3 -m py_compile scripts/rangerbook_access.py scripts/build_damage_rankings.py

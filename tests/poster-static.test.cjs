@@ -64,27 +64,14 @@ for (let i = 0; i < 20; i++) {
   assert(y + grid.avatarSize <= 941, "Card extends beyond bottom border");
 }
 
-const latest = JSON.parse(read("data/latest.json"));
-const history = JSON.parse(read("data/history/index.json"));
+// Usage is protected by Rangerbook and must never be stored in this public repository again.
+assert(!has("data/latest.json") && !has("data/history"), "Usage data must not be committed");
 const meta = JSON.parse(read("data/ranger-metadata.json"));
-assert(Array.isArray(history.dates) && history.dates.length > 0, "No archived dates");
-assert(latest.league === "LEGEND");
 assert(Object.keys(meta.units).length > 2000, "Ranger image lookup unexpectedly empty");
-const all = latest.sorted?.all || Object.entries(latest.snapshots?.all || {}).map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);
-assert(all.length >= 20, "Top20 unavailable");
-for (const row of all.slice(0,20)) {
-  assert(Object.values(meta.units).some(u=>u.name===row.name), "Missing thumbnail map: " + row.name);
-}
-for (const item of history.dates) {
-  assert(/^\d{4}-\d{2}-\d{2}$/.test(item.date));
-  assert(item.file===item.date+".json");
-  const saved = JSON.parse(read("data/history/"+item.file));
-  assert.equal(saved.league, "LEGEND");
-  assert(saved.generatedAtTaipei.startsWith(item.date));
-}
+assert(html.indexOf("pvp-data-access.js") < html.indexOf("usage-data.js") && html.indexOf("usage-data.js") < html.indexOf("app.js"), "Access script must load first");
 for (const file of [
   "image/bg.jpg", "image/frame_top.png",
   "image/frame_bottom_9star.png","image/frame_bottom_ultra.png","image/frame_bottom_hyper.png",
   "image/star_9star.png","image/star_ultra.png","image/star_hyper.png"
 ]) assert(has(file), "Missing poster asset "+file);
-console.log("Poster smoke checks OK: " + history.dates.length + " dates, " + all.length + " ranked units, " + Object.keys(meta.units).length + " image records.");
+console.log("Poster smoke checks OK: " + Object.keys(meta.units).length + " image records.");

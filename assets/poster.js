@@ -19,7 +19,7 @@
   const historySnapshots = new Map();
   const imageMetadataById = new Map();
   let historyWarning = "";
-  let unitMetadata = null;
+  let metadataLoaded = false;
   let dateEntries = [];
   let initialized = false;
   let loading = false;
@@ -76,16 +76,9 @@
     const response = await json("./data/ranger-metadata.json");
     const units = response && response.units;
     if (!units || typeof units !== "object") throw new Error("角色對照資料格式錯誤");
-    const byName = new Map();
     for (const [id, m] of Object.entries(units)) {
-      if (!m || !m.name) continue;
-      const entries = byName.get(m.name) || [];
-      const record = {id, ...m};
-      entries.push(record);
-      imageMetadataById.set(id, record);
-      byName.set(m.name, entries);
+      if (m && m.name) imageMetadataById.set(id, {id, ...m});
     }
-    return byName;
   }
   function starCategory(meta) {
     if (!meta) return "9star";
@@ -93,17 +86,6 @@
     if (star.includes("超進化")) return "hyper";
     if (star.includes("終極進化")) return "ultra";
     return "9star";
-  }
-  function chooseUnit(name) {
-    const choices = unitMetadata.get(name) || [];
-    if (!choices.length) return null;
-    // Multiple variants with identical local names are rare; prefer the 9-star edition.
-    const score = (x) => {
-      const s = String(x.star || "");
-      const n = Number((s.match(/\d+/) || [0])[0]);
-      return n * 10 + (s.includes("超進化") ? 2 : s.includes("終極進化") ? 1 : 0);
-    };
-    return [...choices].sort((a, b) => score(b) - score(a))[0];
   }
   async function loadRangerbookHistory() {
     const index = await json(HISTORY_BASE + "index.json");
@@ -140,34 +122,29 @@
     ui.run.disabled = true;
     showStatus("讀取 Rangerbook 歷史日期與角色圖片資料…");
     try {
-      const [metadata, listing, latest] = await Promise.all([
+      const [, latest] = await Promise.all([
         loadMetadata(),
-        json("./data/history/index.json").catch(() => ({dates: []})),
-        json("./data/latest.json").catch(() => null)
+        window.LRUsage.load().catch(error => {
+          console.warn("Rangerbook current usage unavailable:", error);
+          return null;
+        })
       ]);
-      unitMetadata = metadata;
-      const localEntries = (Array.isArray(listing?.dates) ? listing.dates : [])
-        .filter(e => safeDate(e.date) && e.file === e.date + ".json" && (!e.league || e.league === "LEGEND"))
-        .map(e => ({...e, kind: "local"}));
-      const byDate = new Map(localEntries.map(e => [e.date, e]));
+      metadataLoaded = true;
+      const byDate = new Map();
       const latestDate = localDateString(latest?.generatedAtTaipei);
-      if (latestDate && latest?.league === "LEGEND") {
-        byDate.set(latestDate, {
-          date: latestDate, file: "latest",
-          generatedAtTaipei: latest.generatedAtTaipei, kind: "latest"
-        });
+      if (latestDate && latest.league === "LEGEND") {
+        byDate.set(latestDate, {date: latestDate, kind: "latest", units: latest.units});
       }
       try {
         await loadRangerbookHistory();
-        // Prefer Rangerbook's archived data for all historical days; keep
-        // today's newer local snapshot if Rangerbook has not archived it yet.
+        // Archived data for all historical days; today uses the newer current usage.
         for (const [date, snapshot] of historySnapshots) {
           if (date === latestDate) continue;
           byDate.set(date, {date, kind: "history", snapshot});
         }
       } catch (error) {
         console.warn("Rangerbook historical API unavailable:", error);
-        historyWarning = "Rangerbook 歷史 API 暫時不可用，僅顯示 LRpvprank 已保存的快照：" + error.message;
+        historyWarning = "Rangerbook 歷史 API 暫時不可用，僅能選擇最新資料：" + error.message;
       }
       dateEntries = [...byDate.values()].sort((a, b) => b.date.localeCompare(a.date));
       ui.date.replaceChildren();
@@ -394,7 +371,7 @@
     return missing;
   }
   async function generate() {
-    if (loading || !unitMetadata) return;
+    if (loading || !metadataLoaded) return;
     const date = safeDate(ui.date.value);
     const entry = dateEntries.find(e => e.date === date);
     if (!entry) return showStatus("請選擇已儲存的日期", true);
@@ -407,36 +384,23 @@
       if (!faces.length || !document.fonts.check('bold 64px "LRPosterWangZonYi"', "本月傳奇熱門寵")) {
         throw new Error("王漢宗綜藝體繁未載入，避免輸出錯誤字體；請確認網路連線");
       }
-      let rows;
+      // Both sources are keyed by actual unitCode, preventing incorrect name-to-ID matches.
+      let counts;
       if (entry.kind === "history") {
-        // Rangerbook daily history is keyed by actual unitCode, preventing
-        // incorrect name-to-ID matches and preserving exact daily snapshots.
         const snapshot = entry.snapshot || historySnapshots.get(date);
         const all = snapshot?.scopes?.all?.rangers;
         if (!all || typeof all !== "object") throw new Error("找不到當日全段位角色統計");
-        rows = Object.entries(all)
-          .map(([id, record]) => ({
-            name: imageMetadataById.get(id)?.name || id,
-            count: Number(record?.appearanceCount) || 0,
-            unit: imageMetadataById.get(id) || {id, name: id, star:"9星"}
-          }))
-          .filter(row => row.count > 0)
-          .sort((a,b) => b.count-a.count || a.unit.id.localeCompare(b.unit.id))
-          .slice(0,20);
-      } else {
-        const data = await json(entry.kind === "latest"
-          ? "./data/latest.json" : "./data/history/" + encodeURIComponent(entry.file));
-        if (localDateString(data.generatedAtTaipei) !== date) throw new Error("快照日期與所選日期不一致");
-        if (String(data.league).toUpperCase() !== "LEGEND") throw new Error("不是傳奇段位快照");
-        const sorted = Array.isArray(data.sorted?.all)
-          ? data.sorted.all
-          : Object.entries(data.snapshots?.all || {}).map(([name,count]) => ({name,count}))
-              .sort((a,b)=> b.count-a.count || a.name.localeCompare(b.name));
-        rows = sorted.slice(0,20).map(row => ({
-          name: String(row.name), count: Number(row.count)||0,
-          unit: chooseUnit(String(row.name))
-        }));
-      }
+        counts = Object.entries(all).map(([id, record]) => ({id, count: Number(record?.appearanceCount) || 0}));
+      } else counts = entry.units;
+      const rows = counts
+        .map(({id, count}) => ({
+          name: imageMetadataById.get(id)?.name || id,
+          count,
+          unit: imageMetadataById.get(id) || {id, name: id, star:"9星"}
+        }))
+        .filter(row => row.count > 0)
+        .sort((a,b) => b.count-a.count || a.unit.id.localeCompare(b.unit.id))
+        .slice(0,20);
       if (rows.length !== 20) throw new Error("此快照不足 20 種 Ranger，不能產生完整前 20 名");
       const assets = await assetsForRows(rows);
       const missing = drawPoster(rows, assets, date);
