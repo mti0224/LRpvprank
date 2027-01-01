@@ -66,7 +66,21 @@
     });
   }
 
-  function draw(skill, image, title) {
+  async function loadStartup(id) {
+    const file = encodeURIComponent(id) + ".json";
+    for (const root of ["https://raw.githubusercontent.com/mti0224/rangerbook_res/main/animation_meta/",
+                        "https://res.warmycat.com/animation_meta/"]) {
+      try {
+        const response = await fetch(root + file);
+        if (!response.ok) continue;
+        const meta = await response.json();
+        if (meta.startup) return meta.startup;
+      } catch { /* Try the other resource host. */ }
+    }
+    return {};
+  }
+
+  function draw(skill, image, title, startup) {
     const canvas = document.createElement("canvas"), c = canvas.getContext("2d");
     const ranges = [...new Set(skill.ranges.filter(v => v != null).map(clean))];
     const lines = [];
@@ -119,10 +133,12 @@
     }
     if (image) c.drawImage(image,24,24,46,46);
     write(title,image ? 79 : 24,47,36,image ? 413 : 468);
-    write("冷卻時間：" + clean(skill.cooldown),34,100,20,224);
+    write("冷卻：" + clean(skill.cooldown),34,100,20,224);
     write("發動機率：" + clean(skill.rate),267,100,20,217);
-    write("技能範圍：" + (ranges.join("/") || "—"),34,130,20,224);
-    write("觸發基準：" + clean(skill.target).replace("（倍率:", "×").replace("倍）",""),267,130,20,217);
+    const rear = clean(skill.target).match(/^後方敵人（倍率:([\d.]+)倍）$/);
+    const suffix = rear ? " (後方" + rear[1] + "倍)" : "";
+    write("範圍：" + (ranges.join("/") || "—") + suffix,34,130,20,224);
+    write("前搖時間：" + startup,267,130,20,217);
     write("效果：",27,179,28,450);
     lines.forEach((line,i) => write(line,32,219+i*30,20,452));
     return canvas;
@@ -136,12 +152,16 @@
     try {
       const r = rows.find(row => row.id === id);
       if (!r.skills.length) { status.textContent = "此角色沒有技能。"; return; }
-      const [images] = await Promise.all([Promise.all(r.skills.map(s => icon(s.icon))),fontReady()]);
+      const [images, timing] = await Promise.all([
+        Promise.all(r.skills.map(s => icon(s.icon))), loadStartup(id), fontReady()
+      ]);
       if (token !== revision) return;
       r.skills.forEach((skill,i) => {
         const title = (skill.title || "技能 " + (i+1)) +
           (skill.target === "自身" ? "(輔)" : "(攻)");
-        const canvas = draw(skill,images[i],title);
+        const seconds = Number(timing["skill_" + (i+1)]?.seconds);
+        const startup = seconds > 0 ? seconds.toFixed(2) + "秒" : "—";
+        const canvas = draw(skill,images[i],title,startup);
         const item = document.createElement("div"), button = document.createElement("button");
         item.style.cssText = "width:514px;max-width:100%;min-width:0";
         button.type = "button";
@@ -167,6 +187,7 @@
       });
       status.textContent = images.includes(null) ? "部分圖示讀取失敗，下載將不含該圖示。可重新選擇角色再試。" :
         "共 " + images.length + " 個技能，可分別下載。";
+      if (!Object.keys(timing).length) status.textContent += " 前搖資料載入失敗，請重新選擇角色。";
     } catch (error) {
       if (token === revision) status.textContent = error.message + "，請重新載入。";
     }
