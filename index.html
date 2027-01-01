@@ -22,6 +22,7 @@
     <button type="button" id="usageTab" class="view-tab is-active" aria-controls="usageView" aria-selected="true" role="tab">使用率統計</button>
     <button type="button" id="posterTab" class="view-tab" aria-controls="posterView" aria-selected="false" role="tab">全段位前 20 名排名圖</button>
     <button type="button" id="damageTab" class="view-tab" aria-controls="damageView" aria-selected="false" role="tab">技能輸出排名</button>
+    <button type="button" class="view-tab" id="skillTab" role="tab" aria-selected="false" aria-controls="skillView">技能資訊圖</button>
   </nav>
 
   <main class="page">
@@ -175,6 +176,18 @@
         <p id="damageSource" class="damage-source">資料來源：Rangerbook Rangers_data.json。</p>
       </div>
     </section>
+    <section id="skillView" class="view-panel" role="tabpanel" aria-labelledby="skillTab" hidden>
+      <div class="panel">
+        <h2>技能資訊圖</h2>
+        <div class="poster-controls">
+          <label>搜尋角色<input id="skillSearch" type="search" placeholder="角色名稱或代碼"></label>
+          <label>選擇角色<select id="skillRanger" disabled></select></label>
+          <button type="button" id="skillReload">重新載入</button>
+        </div>
+        <p id="skillStatus" class="poster-status" role="status"></p>
+      </div>
+      <div id="skillCards" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px;min-width:0"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -186,5 +199,6 @@
   <script src="./assets/app.js?v=20270101"></script>
   <script src="./assets/poster.js?v=20270101"></script>
   <script src="./assets/damage-poster.js"></script>
+  <script src="./assets/skill-cards.js"></script>
 </body>
 </html>
