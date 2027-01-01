@@ -57,7 +57,7 @@
     status(!elements.length || !types.length ? "請至少選擇一種屬性及一種類型。" :
       rows.length ? "已顯示符合條件的前 " + rows.length + " 名。" : "沒有符合條件的角色。");
     const stamp = data.generatedAtUtc ? new Date(data.generatedAtUtc).toLocaleString("zh-TW", {timeZone:"Asia/Taipei"}) : "未知";
-    ui.source.textContent = "資料來源：Rangerbook Rangers_data.json；排名更新：" + stamp + "（台灣時間）。";
+    ui.source.textContent = "資料來源：Rangerbook；排名更新：" + stamp + "（台灣時間）。";
   }
   async function load() {
     if (loading) return;
