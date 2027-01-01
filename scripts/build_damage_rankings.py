@@ -107,6 +107,33 @@ def build_payload(rangers, generated_at=None):
     }
 
 
+def card_index(rows):
+    """Only export display text and icon filenames needed by the card renderer."""
+    cards = {}
+    for row in rows:
+        code = row.get("ranger_id") or row.get("unitCode")
+        if not code or not row.get("Ranger名稱"):
+            continue
+        skills = []
+        for key in ("技能1", "技能2"):
+            s = row.get(key)
+            if not isinstance(s, dict):
+                continue
+            effects = s.get("技能組") or []
+            lines = re.split(r"\n\s*[*＊]", "\n" + str(s.get("技能敘述") or "").replace("\\n", "\n"))
+            bullets = lines[1:] or [lines[0].strip()]
+            if not any(bullets):
+                bullets = [e.get("效果", "") for e in effects]
+            skills.append(dict(title=s.get("技能名稱"), icon=s.get("icon"),
+                               cooldown=s.get("技能冷卻時間"), rate=s.get("發動機率"),
+                               target=s.get("觸發基準"), ranges=[e.get("範圍") for e in effects],
+                               lines=[line.strip() for line in bullets]))
+        cards[code] = dict(label=row["Ranger名稱"] + " · " + row["Ranger星數"], skills=skills)
+    if len(cards) < 50 or not any(s["lines"] for r in cards.values() for s in r["skills"]):
+        raise ValueError("Invalid skill cards")
+    return cards
+
+
 def main():
     response = requests.get(SOURCE, timeout=90, headers={
         "User-Agent": "LRpvprank-skill-damage/1.0", **access_headers()
@@ -118,6 +145,9 @@ def main():
     payload = build_payload(rows)
     if not payload["rows"]:
         raise ValueError("No calculable skill damage candidates")
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    Path("data/skill-cards.json").write_text(
+        json.dumps(card_index(rows), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     if OUTPUT.exists():
         try:
             previous = json.loads(OUTPUT.read_text(encoding="utf-8"))

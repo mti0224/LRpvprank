@@ -42,4 +42,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update skill damage rankings from rangerbook"
-          file_pattern: data/skill-damage.json
+          file_pattern: data/skill-damage.json data/skill-cards.json
