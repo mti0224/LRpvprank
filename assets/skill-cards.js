@@ -3,16 +3,7 @@
   const $ = id => document.getElementById(id);
   const tab = $("skillTab"), view = $("skillView"), cards = $("skillCards");
   const search = $("skillSearch"), select = $("skillRanger"), status = $("skillStatus");
-  const base = "https://rangerbook.warmycat.com/res/v2/fast/";
-  const publicFetch = window.LRPublicFetch;
   let rows = [], revision = 0, loading = false;
-
-  async function data(path) {
-    const response = await fetch(base + path + ".json", {cache:"no-cache"});
-    if (!response.ok) throw Error("資料讀取失敗 " + response.status);
-    const {rangers, locales} = await response.json();
-    return {rangers, terms:new Map(locales.map(row => [row.key, row.zh_TW]))};
-  }
 
   async function load() {
     if (loading) return;
@@ -21,22 +12,12 @@
     cards.replaceChildren();
     status.textContent = "正在讀取角色清單…";
     try {
-      const response = await publicFetch("https://rangerbook.warmycat.com/res/v2/names/ranger-zh_TW.json", {cache:"no-cache"});
-      if (!response.ok) throw Error("角色名稱讀取失敗 " + response.status);
-      const names = await response.json();
-      const entries = Object.entries(names);
+      const response = await fetch("./data/skill-cards.json", {cache:"no-cache"});
+      if (!response.ok) throw Error("技能資訊讀取失敗 " + response.status);
+      const entries = Object.entries(await response.json());
       if (!entries.length) throw Error("角色清單為空");
-      rows = entries.map(([id,label]) => ({id,label})).reverse();
+      rows = entries.map(([id, row]) => ({id, ...row})).reverse();
       filter();
-      const {rangers, terms} = await data("ranger-list").catch(() => ({rangers:[]}));
-      if (!rangers.length) return;
-      const selected = select.value;
-      rows = rangers.map(r => {
-        const prefix = {HYPER:"超進化", ULTRA:"終極進化"}[r.evolution] || "";
-        return {id:r.rangerCode, label:(names[r.rangerCode] || terms.get(r.nameKey) || r.rangerCode) +
-          " · " + prefix + r.starGrade + "星"};
-      }).reverse();
-      if (!selected) filter();
     } catch (error) {
       status.textContent = error.message + "，請重新載入。";
     } finally { loading = $("skillReload").disabled = false; }
@@ -74,25 +55,23 @@
     return null;
   }
 
-  function effects(skill, terms, mixed) {
-    const description = terms.get(skill.descriptionKey) || "";
-    const bullets = ("\n" + description).replace(/\\n/g, "\n").split(/\n\s*[*＊]/);
-    if (bullets.length > 1) bullets.shift();
-    return bullets.map((value, i) => {
-      const range = skill.effects[i]?.rangePoints;
+  const clean = value => String(value ?? "—").replace(/(\d+)\.0+(?=秒|點|%|倍|$)/g, "$1");
+  function effects(skill, mixed) {
+    return skill.lines.map((value, i) => {
+      const range = skill.ranges[i];
       const line = value.trim().replace(/^[*＊]/, "").replace(/\s*[（(]/g, "(")
         .replace(/）/g, ")").replace(/\s+/g, " ");
       return "*" + (line || "無效果說明") +
-        (mixed && bullets.length === skill.effects.length && range != null ? "（" + range + "點）" : "");
+        (mixed && skill.lines.length === skill.ranges.length && range != null ? "（" + clean(range) + "）" : "");
     });
   }
 
-  function draw(skill, terms, image, title) {
+  function draw(skill, image, title) {
     const canvas = document.createElement("canvas"), c = canvas.getContext("2d");
-    const ranges = [...new Set(skill.effects.map(e => e.rangePoints).filter(v => v != null))];
+    const ranges = [...new Set(skill.ranges.filter(v => v != null).map(clean))];
     const lines = [];
     c.font = "20px LRHeavy";
-    for (const effect of effects(skill, terms, ranges.length > 1)) {
+    for (const effect of effects(skill, ranges.length > 1)) {
       let line = "";
       for (const ch of effect) {
         if (c.measureText(line + ch).width > 452) {
@@ -131,12 +110,10 @@
     }
     if (image) c.drawImage(image,24,24,46,46);
     write(title,image ? 79 : 24,47,36,image ? 413 : 468);
-    const trigger = {SELF:"自身", SEARCH:"前方敵人", RSEARCH:"後方敵人"}[skill.trigger.type];
-    const ratio = skill.trigger.searchRatio;
-    write("冷卻時間：" + skill.cooldownSeconds + "秒",34,100,20,224);
-    write("發動機率：" + skill.activationRate + "%",267,100,20,217);
-    write("技能範圍：" + (ranges.length ? ranges.join("/") + "點" : "—"),34,130,20,224);
-    write("觸發基準：" + trigger + (ratio != null ? "×" + ratio : ""),267,130,20,217);
+    write("冷卻時間：" + clean(skill.cooldown),34,100,20,224);
+    write("發動機率：" + clean(skill.rate),267,100,20,217);
+    write("技能範圍：" + (ranges.join("/") || "—"),34,130,20,224);
+    write("觸發基準：" + clean(skill.target).replace("（倍率:", "×").replace("倍）",""),267,130,20,217);
     write("效果：",27,179,28,450);
     lines.forEach((line,i) => write(line,32,219+i*30,20,452));
     return canvas;
@@ -148,23 +125,21 @@
     if (!id) { status.textContent = "請選擇角色。"; return; }
     status.textContent = "正在產生技能資訊圖…";
     try {
-      const {rangers:[r], terms} = await data("ranger/" + encodeURIComponent(id));
+      const r = rows.find(row => row.id === id);
+      if (!r.skills.length) { status.textContent = "此角色沒有技能。"; return; }
+      const [images] = await Promise.all([Promise.all(r.skills.map(s => icon(s.icon))),fontReady()]);
       if (token !== revision) return;
-      if (r.rangerCode !== id) throw Error("角色資料不符");
-      if (!r.skillSet.length) { status.textContent = "此角色沒有技能。"; return; }
-      const [images] = await Promise.all([Promise.all(r.skillSet.map(s => icon(s.icon))),fontReady()]);
-      if (token !== revision) return;
-      r.skillSet.forEach((skill,i) => {
-        const title = (terms.get(skill.nameKey) || skill.skillCode) +
-          (skill.trigger.type === "SELF" ? "(輔)" : "(攻)");
-        const canvas = draw(skill,terms,images[i],title);
+      r.skills.forEach((skill,i) => {
+        const title = (skill.title || "技能 " + (i+1)) +
+          (skill.target === "自身" ? "(輔)" : "(攻)");
+        const canvas = draw(skill,images[i],title);
         const item = document.createElement("div"), button = document.createElement("button");
         item.style.cssText = "width:514px;max-width:100%;min-width:0";
         button.type = "button";
         button.textContent = "下載技能 " + (i+1) + " PNG";
         button.onclick = () => {
           const link = document.createElement("a");
-          link.download = [terms.get(r.nameKey),id,title].join("_") + ".png";
+          link.download = [r.label,id,title].join("_") + ".png";
           link.href = canvas.toDataURL("image/png");
           link.click();
         };
@@ -178,7 +153,7 @@
     }
   }
 
-  search.oninput = () => { if (rows.length) filter(); };
+  search.oninput = () => { if (!loading && rows.length) filter(); };
   select.onchange = show;
   $("skillReload").onclick = load;
   for (const button of document.querySelectorAll(".view-tab")) {
