@@ -6,6 +6,7 @@ Each skill is evaluated separately. A skill's damage is
 The highest-scoring skill per Ranger is selected; skills whose damage cannot
 be evaluated with these terms are excluded instead of inventing values.
 """
+import gzip
 import json
 import re
 from datetime import datetime, timezone
@@ -13,7 +14,9 @@ from pathlib import Path
 
 import requests
 
-SOURCE = "https://raw.githubusercontent.com/mti0224/rangerbook/main/res/Rangers_data.json"
+from rangerbook_access import access_headers
+
+SOURCE = "https://pvp-data.warmycat.com/game/rangers.json.gz"  # needs rangerbook_access
 OUTPUT = Path("data/skill-damage.json")
 DAMAGE_EFFECTS = {"傷害 (單擊)", "傷害 (持續)"}
 COEFFICIENT = re.compile(r"^攻擊力\s*[*×xX]\s*(\d+(?:\.\d+)?)\s*%$")
@@ -106,12 +109,12 @@ def build_payload(rangers, generated_at=None):
 
 def main():
     response = requests.get(SOURCE, timeout=90, headers={
-        "User-Agent": "LRpvprank-skill-damage/1.0"
+        "User-Agent": "LRpvprank-skill-damage/1.0", **access_headers()
     })
     response.raise_for_status()
-    rows = response.json()
+    rows = json.loads(gzip.decompress(response.content))
     if not isinstance(rows, list) or len(rows) < 50:
-        raise ValueError("Rangerbook Rangers_data.json is not a valid ranger list")
+        raise ValueError("Rangerbook rangers.json.gz is not a valid ranger list")
     payload = build_payload(rows)
     if not payload["rows"]:
         raise ValueError("No calculable skill damage candidates")

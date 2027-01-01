@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const USAGE_URL = "https://pvp-data.warmycat.com/usage.json";
-  const NAMES_URL = "https://raw.githubusercontent.com/mti0224/rangerbook/main/res/Ranger_index.json";
+  const NAMES_URL = "https://rangerbook.warmycat.com/res/v2/names/ranger-zh_TW.json";
   const UNIT_CODE = /^u\d+[a-z]?(?:-[a-z0-9_]+)?$/i;
   let names = null;
 
@@ -16,8 +16,7 @@
   const needsName = row => !row.name || row.name === row.rangerId || UNIT_CODE.test(row.name);
   async function loadNames() {
     const list = await json(NAMES_URL);
-    if (!Array.isArray(list)) throw new Error("Ranger_index.json 格式錯誤");
-    return new Map(list.filter(row => row?.id && row.name).map(row => [String(row.id), String(row.name)]));
+    return new Map(Object.entries(list));
   }
   function taipei(value) {
     const time = new Date(value);

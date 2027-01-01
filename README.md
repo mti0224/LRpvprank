@@ -42,7 +42,7 @@ workflow 只更新技能輸出排名。角色使用率在開啟網頁時讀取�
 
 第三個分頁顯示符合條件的技能總輸出前 10 名文字列表，不再生成或下載圖片。屬性（光、暗、火、木、水）及類型（力量型、敏捷型、智慧型）可複選；同組為 OR、不同組為 AND。星級可選超進化8星、九星或兩者；NFT 可獨立排除（名稱包含字面 [T]）。
 
-- 資料來源：Rangerbook `res/Rangers_data.json`。 `scripts/build_damage_rankings.py` 產生包含全部合格候選角色的 schemaVersion 2 `data/skill-damage.json`，仍由原五分鐘更新排程維護；前端先篩選再排序取前 10 名。
+- 資料來源：Rangerbook 主機的 `game/rangers.json.gz`，由 GitHub 身分驗證授權讀取，原始資料不存於此 repo。 `scripts/build_damage_rankings.py` 產生包含全部合格候選角色的 schemaVersion 2 `data/skill-damage.json`，仍由原五分鐘更新排程維護；前端先篩選再排序取前 10 名。
 - 總攻擊力＝物理攻擊力＋魔法攻擊力；**單一技能輸出＝總攻擊力 ×（單擊傷害% ＋ Σ（持續傷害% × 秒數））÷ 100**。每秒視為一次 DoT；不納入技能發動率、抗性、裝備、才能與戰鬥加成。
 - 技能 1、技能 2 分開計算，每隻角色取輸出較高者；攻擊係數或 DoT 秒數不明時排除該技能。公式與原版相同。
 - `tests/damage-poster.test.cjs` 與 `tests/damage-browser.test.cjs` 驗證公式、前 10 名、複選、NFT 排除、空篩選與分頁切換。
